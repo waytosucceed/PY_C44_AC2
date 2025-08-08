@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges</title>
+    <link rel="stylesheet" href="styles1.css">
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Optional: Font Awesome for Eye Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        main {
+            width: 90%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff0000;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #333;
+            display: none;
+            /* Hidden initially */
+        }
+
+        .eye-icon:hover {
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+        Challenges
+        <!-- 👉🏽
+        <a href="https://colab.research.google.com/drive/1BMSwn7u1_mVFTUlrKdVA6fLUJB0YmnB-?usp=sharing"
+            target="_blank" class="button">Open Template</a> -->
+    </p>
+
+    <main>
+        <section id="activity1">
+            <h2>Challenge Activity: </h2>
+            <p style="font-size: 1.4rem;">
+                In this activity, you will upgrade your folder spy to become a real investigative agent, one that
+                doesn’t just shout out changes, but also writes detailed reports to a log file. <br>
+                Your task is to:
+
+            <ul style="font-size: 1.4rem;">
+                <li>Log every detected event in a .txt file named spy_log.txt</li>
+                <li>Include the event type, file path, and an accurate timestamp</li>
+                <li> Add a header at the beginning of the log file when the program starts</li>
+                <li> Make the log easy to read and professional, like a real-world system log</li>
+
+            </ul>
+            </p>
+
+            <div style="display: flex;">
+                <!-- <div style="width: 50%;">
+                    <button class="show-answer-btn" id="show-answer-btn2">Show Code</button>
+                    <img src="./images/Image_27.png" class="answer-img" id="answer-img2" alt="Student selection example"
+                        style="width: 50%; display: none;">
+                </div> -->
+                <div style="width: 50%;">
+                    <button class="show-answer-btn" id="show-answer-btn1">Output</button>
+                    <!-- Eye icon to be shown only after Output is visible -->
+                    <i class="fas fa-eye eye-icon" id="eyeIcon" title="View Image"></i>
+                    <img src="./images/Image_41.gif" class="answer-img" id="answer-img1" alt="Student selection example"
+                        style="width: 100%; display: none;">
+                </div>
+            </div>
+
+
+
+            <p style="font-size: 1.4rem;">
+                <b>
+                    Step 1: Import the datetime Module
+                </b>
+            </p>
+            <ul style="font-size: 1.4rem;">
+                <li>At the top of your file, after importing time, import a new module named datetime.</li>
+                <li> This module will help us track the exact time whenever something happens in the folder.</li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_42.png" alt="">
+            </div>
+
+            <p style="font-size: 1.4rem;">
+                <b>
+                    Step 2: Create a Variable to Store the Log File Name
+                </b>
+            </p>
+            <ul style="font-size: 1.4rem;">
+                <li>Just before the <b>SpyHandler</b> class begins, define a variable that stores the name of your log file.
+                </li>
+                <li> You can name the file anything you like (for example: "spy_log.txt").</li>
+                <li> This file will store all the changes your spy detects.</li>
+
+
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_43.png" alt="">
+            </div>
+
+            <p style="font-size: 1.4rem;">
+                <b>
+                    Step 3: Write a Starting Header in the Log File
+                </b>
+            </p>
+            <ul style="font-size: 1.4rem;">
+                <li> Open the file stored in the variable <b>log_file</b> using open() in append mode ("a") and store it in the variable <b>f</b>
+                </li>
+                <li> Write a line in the file with the text: "=== Folder Spy Log Started ===\n"(use <b>f.write()</b>)
+                </li>
+                <li>Then, on the next line, write "Started at: " followed by the current date and time. Use datetime.now().strftime() to retrieve the current date and time and format it as desired. Add two newline characters \n\n after the timestamp to add spacing before events begin.</li>
+                <li>Close the file using <b>f.close()</b></li>
+
+
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_45.png" alt="">
+            </div>
+
+            <p style="font-size: 1.4rem;">
+                <b>
+                    Step 4: Log Events from the Spy
+                </b>
+                <br>Inside the class, create a new method named <b>log_event(self, event_type, path)</b>.</b> <br>
+                This method should:
+
+            </p>
+            <ul style="font-size: 1.4rem;">
+                <li>Open the same log file (spy_log.txt) in append mode ("a") and store it in the variable <b>f</b>.</li>
+                <li> Write the event in this format:
+                   <br> "[timestamp] EVENT: event_type | PATH: path"
+<br>Use datetime.datetime.now().strftime() to get the current time and use f.write() to write data into the file.
+</li>
+                <li> Once the writing is done, close the file using <b>f.close()</b></li>
+
+
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_46.png" alt="">
+            </div>
+
+
+            <p style="font-size: 1.4rem;">
+                <b>
+                    Step 5: Call log_event() in All Spy Methods
+                </b> <br>
+                Now modify each method (on_created, on_deleted, on_modified, and on_moved) to call log_event(). By passing the event type and the path where the event happened.
+<br><b>For example:</b>
+<br>def on_created(self, event):
+     <br> self.log_event(“Created”, event.src_path)
+ <br>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_47.png" alt="">
+            </div>
+            </p>
+
+
+            <br><br>
+        </section>
+    </main>
+
+    <button class="goback" onclick="window.location.href='index.html'">Go Back</button>
+    <br>
+
+    <!-- Modal HTML -->
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get elements safely
+            const showCodeBtn = document.getElementById('show-answer-btn2');
+            const codeImg = document.getElementById('answer-img2');
+
+            const showOutputBtn = document.getElementById('show-answer-btn1');
+            const outputImg = document.getElementById('answer-img1');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            // Initialize display state
+            if (codeImg) codeImg.style.display = 'none';
+            if (outputImg) outputImg.style.display = 'none';
+            if (eyeIcon) eyeIcon.style.display = 'none';
+
+            // Show/Hide Code
+            if (showCodeBtn && codeImg) {
+                showCodeBtn.addEventListener('click', function () {
+                    if (codeImg.style.display === 'none' || codeImg.style.display === '') {
+                        codeImg.style.display = 'block';
+                        this.textContent = 'Hide Code';
+                    } else {
+                        codeImg.style.display = 'none';
+                        this.textContent = 'Show Code';
+                    }
+                });
+            }
+
+            // Show/Hide Output
+            if (showOutputBtn && outputImg && eyeIcon) {
+                showOutputBtn.addEventListener('click', function () {
+                    if (outputImg.style.display === 'none' || outputImg.style.display === '') {
+                        outputImg.style.display = 'block';
+                        eyeIcon.style.display = 'inline';
+                        this.textContent = 'Hide Output';
+                    } else {
+                        outputImg.style.display = 'none';
+                        eyeIcon.style.display = 'none';
+                        this.textContent = 'Output';
+                    }
+                });
+            }
+
+            // Eye Icon -> Show Modal
+            if (eyeIcon && modal && modalImg) {
+                eyeIcon.addEventListener('click', function () {
+                    modal.style.display = 'block';
+                    modalImg.src = './images/Image_41.gif'; // Update path if dynamic
+                });
+            }
+
+            // Close Modal Button
+            if (closeModal && modal) {
+                closeModal.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+            }
+
+            // Click outside modal to close
+            if (modal) {
+                window.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>
